@@ -18,7 +18,44 @@
    "road",
    "CC roads",
    "30 ft wide roads inside the layout"
+  ],
+  [
+   "drain",
+   "Underground drainage",
+   ""
+  ],
+  [
+   "bolt",
+   "Electricity",
+   ""
+  ],
+  [
+   "drop",
+   "Water supply",
+   ""
+  ],
+  [
+   "arch",
+   "Grand entrance arch",
+   "At the gate"
+  ],
+  [
+   "wall",
+   "Compound wall",
+   "Around the layout"
+  ],
+  [
+   "solar",
+   "Solar fencing",
+   ""
+  ],
+  [
+   "tree",
+   "Avenue plantation",
+   "Trees along the roads"
   ]
  ],
- "nearby": null
+ "nearby": null,
+ "api": "https://prid-plots.pages.dev/api/pranava",
+ "hub": "https://work.busyfox.in/prid-ventures/"
 }

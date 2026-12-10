@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-mode="admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · Prudhvi Raj Infra Developers</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Every plot on the layout with its live status, size and facing. Prudhvi Raj Infra Developers.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="../assets/prid-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=20261211te1">
+</head>
+<body class="m-plan">
+
+<div id="stage" aria-label="Site plan">
+  <div id="plan"></div>
+  <div id="tip" aria-hidden="true"></div>
+</div>
+
+<div id="top">
+  <header id="brand">
+    <img class="mark" src="../assets/prid-mark.png" alt="Prudhvi Raj Infra Developers" width="240" height="208">
+    <div class="brand-text">
+      <h1 id="siteName">&nbsp;</h1>
+      <p class="by">Prudhvi Raj Infra Developers</p>
+    </div>
+  </header>
+</div>
+
+<div id="staffbar" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M12 15v6M9 21h6"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+<symbol id="i-health" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10.5h12M8.5 21l1.5-4M15.5 21 14 17"/><circle cx="9.5" cy="14" r=".6"/><circle cx="14.5" cy="14" r=".6"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 15.5 13 11V5a1 1 0 0 0-2 0v6l-8 4.5V17l8-2.5V19l-2 1.5V22l3-1 3 1v-1.5L13 19v-4.5l8 2.5z"/></symbol>
+<symbol id="i-post" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5z"/></symbol>
+</defs></svg>
+
+<aside id="panel" aria-label="Plots and amenities">
+  <button type="button" class="grab" id="grab" aria-label="Show or hide the plot finder" aria-expanded="false"><span></span></button>
+  <section class="counts" aria-live="polite">
+    <div class="ct"><b id="nA">–</b><span><i class="sw available"></i>Available</span></div>
+    <div class="ct"><b id="nS">–</b><span><i class="sw sold"></i>Sold</span></div>
+    <div class="ct" id="ctH"><b id="nH">–</b><span><i class="sw hold"></i>On hold</span></div>
+    <span class="live" id="live"></span>
+  </section>
+
+  <div class="teasers" id="teasers"></div>
+
+  <section id="card" class="card" hidden aria-live="polite"></section>
+
+  <div class="tabs" role="tablist" aria-label="Plots and amenities" id="tabs">
+    <button type="button" role="tab" id="tb-plots" data-tab="plots" aria-selected="true" aria-controls="tabPlots">Plots</button>
+    <button type="button" role="tab" id="tb-site" data-tab="site" aria-selected="false" aria-controls="tabSite">Amenities</button>
+    <button type="button" role="tab" id="tb-near" data-tab="near" aria-selected="false" aria-controls="tabNear" hidden>Nearby</button>
+  </div>
+
+  <div id="tabPlots" role="tabpanel" aria-labelledby="tb-plots" class="tabp">
+  <section class="find" id="find">
+    <label for="q" class="sr">Find a plot</label>
+    <div class="qrow">
+      <svg class="qi" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="text" autocomplete="off" placeholder="Search plot number" aria-describedby="qmsg">
+      <button type="button" id="filtBtn" class="filt" aria-expanded="true" aria-controls="filters">Filters</button>
+    </div>
+    <p id="qmsg" class="qmsg" aria-live="polite"></p>
+  </section>
+
+  <section id="filters" class="filters">
+    <fieldset><legend>Size</legend>
+      <div class="opts" data-group="band">
+        <button type="button" data-v="s">Under 5 cents <em data-n="s"></em></button>
+        <button type="button" data-v="m">5 to 7 cents <em data-n="m"></em></button>
+        <button type="button" data-v="l">7 cents and above <em data-n="l"></em></button>
+      </div>
+    </fieldset>
+    <fieldset id="facingSet"><legend>Facing</legend>
+      <div class="opts" data-group="face">
+        <button type="button" data-v="North">North <em data-n="North"></em></button>
+        <button type="button" data-v="South">South <em data-n="South"></em></button>
+        <button type="button" data-v="East">East <em data-n="East"></em></button>
+        <button type="button" data-v="West">West <em data-n="West"></em></button>
+        <button type="button" data-v="Corner">Corner <em data-n="Corner"></em></button>
+      </div>
+    </fieldset>
+    <div class="avail-row">
+      <button type="button" id="availOnly" class="toggle" aria-pressed="false">Show available only<span class="tk"></span></button>
+      <button type="button" id="clearF" class="link">Clear all</button>
+    </div>
+    <p id="matchLine" class="match" aria-live="polite"></p>
+  </section>
+
+  <section class="listwrap" id="listwrap">
+    <ol id="list" class="list"></ol>
+  </section>
+  </div>
+
+  <section id="tabSite" role="tabpanel" aria-labelledby="tb-site" class="tabp info" hidden>
+    <h2 class="lh">Infrastructure</h2>
+    <ul class="tiles" id="infraList"></ul>
+    <h2 class="lh" id="amenH" hidden>Amenities</h2>
+    <ul class="tiles" id="amenList" hidden></ul>
+  </section>
+
+  <section id="tabNear" role="tabpanel" aria-labelledby="tb-near" class="tabp info" hidden>
+    <a class="dir" id="dirBtn" target="_blank" rel="noopener" hidden><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-go"/></svg>Directions to the site<small>Opens Google Maps</small></a>
+    <div id="nearList"></div>
+    <p class="note" id="nearNote"></p>
+  </section>
+
+  <footer class="pfoot">
+    <h2 class="lh">Talk to us</h2>
+    <ul class="contacts" id="contacts"></ul>
+    <p class="note">Plot status shown is indicative. Please confirm with our team. Price on request.</p>
+    <p class="hubrow"><a class="hub" id="hubLink" hidden>All PRID ventures ›</a></p>
+  </footer>
+</aside>
+
+<a id="enquire" class="enquire" target="_blank" rel="noopener" href="#">
+  <span class="eb"><span class="er"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="e1">Enquire on WhatsApp</span></span><span class="e2" id="enqWho"></span></span>
+</a>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="modal" hidden></div>
+
+<main id="gate" hidden>
+  <div class="g-in">
+    <img class="g-mark" src="../assets/prid-lockup.png" alt="Prudhvi Raj Infra Developers" width="474" height="520">
+    <p class="g-name" id="gName">&nbsp;</p>
+    <h1 class="g-h">Admin login</h1>
+    <form id="gForm" autocomplete="off" novalidate>
+      <label class="fld"><span>Your name <em>shows on every change</em></span><input id="gNm" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type your full name" required></label>
+      <label class="fld"><span>Password</span><input id="gPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4 digits" aria-label="4-digit admin password" required></label>
+      <p class="err" id="gErr" role="alert" hidden></p>
+      <button type="submit" class="g-go" id="gGo">Log in</button>
+    </form>
+  </div>
+</main>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-in">
+    <img class="ld-logo" src="../assets/prid-lockup.png" alt="Prudhvi Raj Infra Developers" width="474" height="520">
+    <div class="ld-tx">
+      <p class="ld-name" id="ldName">&nbsp;</p>
+      <p class="ld-loc">Prudhvi Raj Infra Developers</p>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="ld-step" id="ldStep">Reading the layout</p>
+    <button type="button" class="solid" id="ldRetry" hidden>Try again</button>
+  </div>
+</div>
+
+<script>window.PRID_ADMIN = true;</script>
+<script src="../staff-common.js?v=20261211v"></script>
+<script type="module" src="../app.js?v=20261211te1"></script>
+</body>
+</html>

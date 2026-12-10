@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<title>Buyers & payments · Prudhvi Raj Infra Developers</title>
+<link rel="icon" type="image/png" href="assets/prid-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&display=swap" rel="stylesheet">
+<style>
+/* Staff ledger, ported from the Mythri Enclave staff page: summary, what needs chasing, every buyer, settings. */
+:root{--bg:#EBEDEF;--surface:#FFFFFF;--fill:#F1F1F3;--fill2:#E6E6EA;--fg:#1C1C1E;--fg2:#6C6C72;--fg3:#A3A3A9;--sep:rgba(60,60,67,.13);
+  --brand:#3B1E4E;--gold:#C8952E;--av:#1F7A3A;--ho:#8A5E00;--so:#B3261E;--avT:#E4F3E2;--hoT:#FBF1D9;--soT:#FCE6E3;
+  --shadow:0 1px 2px rgba(0,0,0,.07),0 4px 14px rgba(0,0,0,.09);
+  --f:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--fb:'Anek Latin',var(--f)}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--fg);font:15px/1.35 var(--f);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+header{background:var(--surface);border-bottom:1px solid var(--sep);padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+.hin{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.hin img{width:38px;height:auto;flex:0 0 auto}
+.hin .t{flex:1;min-width:0}
+.hin h1{font:600 22px/1.05 var(--fb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hin p{font:400 13px/1.3 var(--f);color:var(--fg2);margin-top:3px}
+.hin a{flex:0 0 auto;height:44px;display:inline-flex;align-items:center;padding:0 13px;border-radius:11px;background:var(--fill);color:var(--brand);font:600 14px/1 var(--f);text-decoration:none}
+main{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+h2{font:600 15px/1.2 var(--f);margin-top:8px}
+h2 span{color:var(--fg2);font-weight:400}
+.note{font:400 13.5px/1.5 var(--f);color:var(--fg2)}
+.card{background:var(--surface);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tile small{display:block;font:400 13px/1.2 var(--f);color:var(--fg2)}
+.tile b{display:block;font:700 22px/1.1 var(--f);margin-top:6px;white-space:nowrap}
+.tile.bal{background:color-mix(in srgb,var(--gold) 13%,#fff)}
+.gs{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px}
+.gs .who{display:grid;gap:2px;min-width:0}
+.gs .who b{font:600 15px/1.2 var(--f)}
+.gs .who span{font:400 13px/1.35 var(--f);color:var(--fg2)}
+.gs .who span.bad{color:var(--so)}
+.gs i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--av);margin-right:7px;vertical-align:1px}
+.gs i.bad{background:var(--so)}.gs i.off{background:var(--fg3)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 13px;border-radius:11px;background:var(--fill);color:var(--brand);font:600 14px/1 var(--f);text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--brand);color:#fff}
+.btn:disabled{opacity:.6}
+.due{display:grid;gap:8px}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border-radius:14px;padding:11px 14px;box-shadow:inset 4px 0 0 var(--ho)}
+.drow.over{box-shadow:inset 4px 0 0 var(--so)}
+.drow .who{display:grid;gap:2px}.drow .who b{font:600 15px/1.25 var(--f)}.drow .who span{font:400 13px/1.3 var(--f);color:var(--fg2)}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font:600 12.5px/1 var(--f);white-space:nowrap}
+.pill.over{background:var(--soT);color:#A3241A}.pill.soon{background:var(--hoT);color:#7A5208}.pill.ok{background:var(--avT);color:#1F6B33}.pill.none{background:var(--fill);color:var(--fg2)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:200px;height:44px;border:0;border-radius:12px;padding:0 13px;background:var(--surface);font-size:16px;outline:none;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tools input:focus{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.tablewrap{overflow-x:auto;background:var(--surface);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse;min-width:820px;font:400 14px/1.3 var(--f)}
+th,td{padding:11px 12px;border-bottom:1px solid var(--sep);text-align:left;white-space:nowrap}
+th{font:600 12.5px/1 var(--f);color:var(--fg2);background:var(--surface);position:sticky;top:0}
+td.num,th.num{text-align:right}
+td b{font:600 16px/1 var(--fb)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--fill)}
+tbody tr:last-child td{border-bottom:0}
+.empty{padding:28px 16px;text-align:center;color:var(--fg2);font:400 14px/1.4 var(--f)}
+.nf{display:flex;flex-wrap:wrap;gap:6px}
+.nf span{display:inline-grid;place-items:center;min-width:36px;height:32px;padding:0 8px;border-radius:9px;background:var(--soT);color:#9A2419;font:600 15px/1 var(--fb)}
+form.box{padding:16px;display:grid;gap:10px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>span{font:500 13px/1.2 var(--f);color:var(--fg2)}
+.fld em{font-style:normal;color:var(--fg3)}
+.fld input{height:46px;width:100%;min-width:0;border:1px solid transparent;border-radius:12px;padding:0 12px;background:var(--fill);font-size:16px;outline:none}
+.fld input:focus{border-color:var(--brand);background:#fff}
+.fld input.pin{font:600 22px/1 var(--f);letter-spacing:.5em;text-align:center}
+.fld input.pin::placeholder{font:400 16px/1 var(--f);letter-spacing:normal;color:var(--fg3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.login{max-width:440px;width:100%;justify-self:center;padding:18px}
+.login h2{font:700 20px/1.2 var(--f);margin:0}
+.err{font:500 14px/1.4 var(--f);color:var(--so);background:var(--soT);border-radius:10px;padding:9px 12px}
+.out{justify-self:start;color:var(--so);font:500 14px/1 var(--f);padding:10px 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:#fff;border-radius:12px;padding:11px 15px;font:500 14px/1.3 var(--f);z-index:9;max-width:90vw}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}.hin h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="hin"><img src="assets/prid-mark.png" alt="Prudhvi Raj Infra Developers" width="240" height="208"><div class="t"><h1 id="vname">&nbsp;</h1><p>Buyers & payments · PRID staff only</p></div><a href="admin/">Plot map</a></div></header>
+<main id="main"><p class="note">Loading…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="./staff-common.js?v=20261211v"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+const P = window.PRID, main = document.getElementById('main'), e = P.esc;
+let CFG = {}, TOTAL = 0, ROWS = [];
+function toast(t, ms = 3000) { const el = document.getElementById('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, ms); }
+const natNo = (a, z) => (parseInt(a, 10) - parseInt(z, 10)) || String(a).localeCompare(String(z));
+
+// no login form here: staff sign in on the admin page, which comes back to this list once logged in
+function login() { location.replace('admin/'); }
+function sheetBar(sh) {
+  if (!sh || !sh.connected) return `<section class="card gs"><div class="who"><b><i class="off"></i>Google Sheet</b><span>Not connected yet.</span></div></section>`;
+  const l = sh.last, bad = l && !l.ok;
+  const line = !l ? 'Waiting for the first update.' : bad ? `Last update failed (${e(l.error || 'unknown error')}). Tap “Update now”.` : `Updated ${P.ago(l.at)}. Every change on the map goes there within a few seconds.`;
+  return `<section class="card gs"><div class="who"><b><i class="${bad ? 'bad' : ''}"></i>Google Sheet</b><span class="${bad ? 'bad' : ''}">${line}</span></div>
+    <div class="acts">${sh.link ? `<a class="btn" href="${e(sh.link)}" target="_blank" rel="noopener">Open sheet</a>` : ''}<button class="btn" type="button" id="gsync">Update now</button></div></section>`;
+}
+function settingsForm(st) {
+  const F = (id, label, val, attrs = '') => `<label class="fld"><span>${label}</span><input id="${id}" value="${e(val || '')}" ${attrs}></label>`;
+  return `<form class="card box" id="sf" novalidate>
+    <p class="note">These fill in automatically on every new token form for ${e(CFG.name)}.</p>
+    ${F('s-survey', 'Survey number', st.survey)}
+    <div class="grid2">${F('s-panch', 'Panchayat', st.panchayat)}${F('s-seller', 'Seller name', st.seller)}</div>
+    ${F('s-partners', 'Partners (signature line)', st.partners, `placeholder="Names printed under the partners' signature"`)}
+    <div class="grid2">${F('s-next', 'Next token receipt number', st.next_receipt || 1, 'inputmode="numeric"')}<p class="note" style="align-self:end;padding-bottom:12px">Continue from the last number in the paper token book.</p></div>
+    <div class="acts"><button class="btn pri" type="submit">Save settings</button></div></form>`;
+}
+function status(r) { return r.m.balance === 0 && r.m.total ? '<span class="pill ok">Fully paid</span>' : r.ds ? `<span class="pill ${r.ds.level}">${r.ds.text}</span>` : '<span class="pill none">On track</span>'; }
+function statusText(r) { return r.m.balance === 0 && r.m.total ? 'Fully paid' : (r.ds ? r.ds.text : 'On track'); }
+
+async function load() {
+  if (!P.staff()) return login();
+  let j; try { j = await P.api('buyers'); } catch (x) { if (x.status === 401 || !P.staff()) return login(x.message); main.innerHTML = `<p class="note">${e(x.message)}</p>`; return; }
+  const w = P.staff();
+  ROWS = (j.buyers || []).map(b => { const pays = (j.payments || []).filter(p => p.no === b.no); return { b, pays, m: P.money(b, pays), ds: P.dueState(b, pays) }; }).sort((a, z) => natNo(a.b.no, z.b.no));
+  const withForm = new Set(ROWS.map(r => r.b.no)), sold = (j.sold || []).map(s => String(s.no));
+  const noForm = sold.filter(n => !withForm.has(n)).sort(natNo);
+  const sum = k => ROWS.reduce((a, r) => a + r.m[k], 0);
+  const due = ROWS.filter(r => r.ds).sort((a, z) => P.daysTo(a.b.due_date) - P.daysTo(z.b.due_date));
+  main.innerHTML = `
+    <section class="tiles">
+      <div class="tile"><small>Plots sold</small><b>${sold.length}${TOTAL ? ` / ${TOTAL}` : ''}</b></div>
+      <div class="tile"><small>Token forms</small><b>${ROWS.length}</b></div>
+      <div class="tile"><small>Total value</small><b>${P.inr(sum('total'))}</b></div>
+      <div class="tile"><small>Collected</small><b>${P.inr(sum('paid'))}</b></div>
+      <div class="tile bal"><small>Balance due</small><b>${P.inr(sum('balance'))}</b></div>
+    </section>
+    ${sheetBar(j.sheet)}
+    <h2>Needs follow-up</h2>
+    <section class="due">${due.length ? due.map(r => `<div class="drow ${r.ds.level}"><div class="who"><b>Plot ${e(r.b.no)} · ${e(r.b.buyer)}</b><span>Balance ${P.inr(r.m.balance)} · due ${P.fmtDate(r.b.due_date)}</span></div>
+        <div class="acts"><span class="pill ${r.ds.level}">${r.ds.text}</span><a class="btn" target="_blank" rel="noopener" href="${e(P.waLink(r.b.phone, P.reminderText(CFG, r.b, r.pays)))}">Remind on WhatsApp</a></div></div>`).join('')
+      : '<p class="note">Nothing overdue or due in the next 7 days.</p>'}</section>
+    <h2>All buyers <span>${ROWS.length}</span></h2>
+    <div class="tools"><input id="q" type="search" placeholder="Search buyers" aria-label="Search buyers"><button class="btn pri" id="xl" type="button" style="height:44px">Download Excel</button></div>
+    <div class="tablewrap"><table><thead><tr><th>Plot</th><th>Token</th><th>Buyer</th><th>Mobile</th><th class="num">Cents</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th>Due date</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table>
+    ${ROWS.length ? '' : '<p class="empty">No token forms yet. On the map, log in as staff, tap a plot and choose “Token form”.</p>'}</div>
+    ${noForm.length ? `<h2>Sold without a token form <span>${noForm.length}</span></h2><p class="note">These plots are marked sold on the map but have no buyer details yet. Fill their forms from the map.</p><div class="nf">${noForm.map(n => `<span>${e(n)}</span>`).join('')}</div>` : ''}
+    <h2>Venture settings</h2>
+    ${settingsForm(j.settings || {})}
+    <p class="note">Logged in as <b>${e(w.name)}</b>. <button type="button" class="out" id="out">Log out</button></p>`;
+  const tb = document.getElementById('tb');
+  const draw = () => {
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    tb.innerHTML = ROWS.filter(r => !q || [r.b.no, r.b.buyer, r.b.phone].join(' ').toLowerCase().includes(q)).map(r => `<tr tabindex="0" data-no="${e(r.b.no)}" title="Open the Patram"><td><b>${e(r.b.no)}</b></td><td>${e(r.b.receipt)}</td><td>${e(r.b.buyer)}</td><td>${e(r.b.phone)}</td><td class="num">${Number(r.b.cents).toFixed(3)}</td><td class="num">${P.inr(r.m.total)}</td><td class="num">${P.inr(r.m.paid)}</td><td class="num">${P.inr(r.m.balance)}</td><td>${P.fmtDate(r.b.due_date)}</td><td>${status(r)}</td></tr>`).join('');
+    tb.querySelectorAll('tr').forEach(tr => { const go = () => window.open('print.html?no=' + encodeURIComponent(tr.dataset.no), '_blank'); tr.onclick = go; tr.onkeydown = ev => { if (ev.key === 'Enter') go(); }; });
+  };
+  document.getElementById('q').oninput = draw; draw();
+  document.getElementById('xl').onclick = () => {
+    if (!window.XLSX) { toast('Excel export is still loading. Try again in a moment.'); return; }
+    const data = ROWS.map(r => ({ 'Plot': r.b.no, 'Token no.': r.b.receipt, 'Token date': P.fmtDate(r.b.date), 'Buyer': r.b.buyer, 'Mobile': r.b.phone, 'Address': r.b.address, 'Aadhaar': r.b.aadhaar,
+      'Survey no.': r.b.survey, 'Panchayat': r.b.panchayat, 'Seller': r.b.seller, 'Cents': Number(r.b.cents), 'Rate per cent': Number(r.b.rate), 'Total price': r.m.total,
+      'Advance for land': Number(r.b.advance), 'Token advance': Number(r.b.token), 'Paid': r.m.paid, 'Balance': r.m.balance, 'Agreement date': P.fmtDate(r.b.agreement_date), 'Full payment due': P.fmtDate(r.b.due_date),
+      'Witness 1': r.b.witness1, 'Witness 2': r.b.witness2, 'Status': statusText(r) }));
+    const pays = ROWS.flatMap(r => r.pays.map(p => ({ 'Plot': r.b.no, 'Buyer': r.b.buyer, 'Date': P.fmtDate(p.date), 'Amount': Number(p.amount), 'Mode': p.mode, 'Reference': p.ref, 'Note': p.note, 'Entered by': p.by })));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data.length ? data : [{ 'Plot': '' }]), 'Buyers');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(pays.length ? pays : [{ 'Plot': '' }]), 'Payments');
+    XLSX.writeFile(wb, `${String(CFG.name || 'Venture').replace(/[^\w]+/g, '-')}-buyers-${P.today()}.xlsx`);
+  };
+  const sf = document.getElementById('sf');
+  sf.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = sf.querySelector('button'); btn.disabled = true; btn.textContent = 'Saving…';
+    try { await P.api('settings', { body: { survey: sf.querySelector('#s-survey').value, panchayat: sf.querySelector('#s-panch').value, seller: sf.querySelector('#s-seller').value, partners: sf.querySelector('#s-partners').value, next_receipt: sf.querySelector('#s-next').value } }); toast('Settings saved.'); }
+    catch (x) { if (x.status === 401) return login(x.message); toast(x.message, 4200); }
+    finally { btn.disabled = false; btn.textContent = 'Save settings'; }
+  };
+  document.getElementById('out').onclick = () => { P.setStaff(null); login(); toast('Logged out.'); };
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('#gsync'); if (!b) return;
+  b.disabled = true; b.textContent = 'Updating…';
+  try { const j = await P.api('sheet', { body: {} }); toast(j.error ? j.error : 'Google Sheet updated.'); }
+  catch (x) { if (x.status === 401) return login(x.message); toast(x.message || 'Update failed.', 4200); }
+  load();
+});
+(async () => {
+  try {
+    const [cfg, L] = await Promise.all([fetch('data/site.json', { cache: 'no-cache' }).then(r => r.json()), fetch('data/layout.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => null)]);
+    CFG = cfg; TOTAL = L && L.plots ? L.plots.length : 0;
+    document.getElementById('vname').textContent = cfg.name || 'Venture';
+    document.title = `${cfg.name} buyers · Prudhvi Raj Infra Developers`;
+    if (!P.init(cfg)) { main.innerHTML = '<p class="note">Staff tools are not set up for this venture yet.</p>'; return; }
+  } catch (x) { main.innerHTML = '<p class="note">Could not load the venture settings. Check your connection and reload.</p>'; return; }
+  load();
+})();
+</script>
+</body>
+</html>
