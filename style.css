@@ -56,6 +56,7 @@ a{color:inherit}
 #plan .pn.hold{fill:#5A4211}
 #plan .pn.dim{opacity:.35}
 #plan .pn.on{fill:#fff}
+#plan .oroad{fill:#FFFFFF;stroke:#C9CDD2;stroke-width:1;vector-effect:non-scaling-stroke}
 #plan .site{fill:#FFFFFF;stroke:#C9CDD2;stroke-width:1.4;vector-effect:non-scaling-stroke}
 #plan .blk{fill:#E4E7E2;stroke:#D3D7DC;stroke-width:1;vector-effect:non-scaling-stroke}
 #plan .pn.sold{stroke:#fff;stroke-width:.45;stroke-linejoin:round;paint-order:stroke}

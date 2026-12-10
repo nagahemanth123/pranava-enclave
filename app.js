@@ -95,7 +95,7 @@ async function boot() {
 }
 function applySite() {
   const c = SITECFG;
-  document.title = `${c.name} · Live plot map · Prudhvi Raj Infra Developers`;
+  document.title = `${c.name} · Plot map · Prudhvi Raj Infra Developers`;
   const md = document.querySelector('meta[name="description"]'); if (md) md.content = `Every plot at ${c.name} with its live status, size and facing. Prudhvi Raj Infra Developers.`;
   $('#siteName').textContent = c.name; $('#ldName').textContent = c.name;
   $('#contacts').innerHTML = (c.contacts || []).map(([n, ph]) => `<li><span>${esc(n)}</span><a href="tel:${telOf(ph)}">${esc(ph)}</a></li>`).join('');
@@ -146,9 +146,11 @@ function buildData(L) {
   const blocks = (L.blocks || []).map(b => clean(b.map(W))).filter(b => b.length >= 3);
   const raw = L.plots.map(p => ({ no: String(p.no).toUpperCase().trim(), cents: +p.cents || 0, poly: clean(p.pts.map(W)) })).filter(p => p.poly.length >= 3);
   // road = inside the boundary, outside every plot and block
-  const inRoad = q => inPoly(q, B) && !blocks.some(b => inPoly(q, b)) && !raw.some(r => inPoly(q, r.poly));
+  // roads outside the site boundary that plots front onto (e.g. East Road), drawn as road and counted for facing
+  const outRoads = (L.outRoads || []).map(r => clean(r.pts.map(W))).filter(r => r.length >= 3);
+  const inRoad = q => (inPoly(q, B) && !blocks.some(b => inPoly(q, b)) && !raw.some(r => inPoly(q, r.poly))) || outRoads.some(o => inPoly(q, o));
   const roads = (L.roads || []).map(r => ({ label: r.label, a: W(r.a), b: W(r.b) }));
-  SITE = { k, rot, B, blocks, roads, inRoad };
+  SITE = { k, rot, B, blocks, roads, inRoad, outRoads };
 
   plots = []; byNo = {};
   for (const p of raw) {
@@ -398,6 +400,7 @@ function planBuild() {
   svgEl('rect', { width: '.8', height: '2', fill: '#C8463A' }, pat);
   const g = svgEl('g', {}, svg);
   // site: the internal roads are the site ground between plots; open pieces drawn as plain ground
+  for (const o of SITE.outRoads) svgEl('path', { class: 'oroad', d: p2d(o) }, g);
   svgEl('path', { class: 'site', d: p2d(B) }, g);
   for (const b of blocks) svgEl('path', { class: 'blk', d: p2d(b) }, g);
   // plots
@@ -436,7 +439,7 @@ function planBuild() {
   $('#p2n').setAttribute('x', nx.toFixed(1)); $('#p2n').setAttribute('y', ny.toFixed(1));
   $('#fitBtn').addEventListener('click', () => planFit(false));
   // bounds for "whole site"
-  const pts = B.map(p2r), xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const pts = B.concat(...SITE.outRoads).map(p2r), xs = pts.map(p => p.x), ys = pts.map(p => p.y);
   P2.bounds = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
   P2.svg = svg; P2.built = true;
   if (!P2.input) { planInput(host); P2.input = true; }
