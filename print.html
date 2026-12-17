@@ -78,7 +78,7 @@ body.a5 li{grid-template-columns:2em minmax(0,13em) .7em minmax(0,1fr)}
   <button type="button" class="pri" id="pr">Print or save PDF</button>
   <span class="seg" role="group" aria-label="Paper size"><button type="button" data-size="A4" aria-pressed="true">A4</button><button type="button" data-size="A5" aria-pressed="false">A5</button></span>
   <a id="wa" href="#" target="_blank" rel="noopener" hidden>Share on WhatsApp</a>
-  <a id="back" href="./">Plot map</a>
+  <a id="back" href="https://twothree.agency/pranava-enclave/">Plot map</a>
 </div>
 <div class="wrap" id="wrap"><p class="msg">Loading the token receipt…</p></div>
 <script src="./staff-common.js?v=20261211v"></script>
@@ -98,7 +98,7 @@ body.a5 li{grid-template-columns:2em minmax(0,13em) .7em minmax(0,1fr)}
       if (!data.buyer) throw new Error('No token form saved for this plot yet.');
     } else throw new Error('Receipt not found.');
   } catch (err) {
-    wrap.innerHTML = `<p class="msg">${e(err.message || 'Could not load this receipt.')}<br><br><a href="./">Open the ${e(cfg.name || '')} plot map</a></p>`;
+    wrap.innerHTML = `<p class="msg">${e(err.message || 'Could not load this receipt.')}<br><br><a href="https://twothree.agency/pranava-enclave/">Open the ${e(cfg.name || '')} plot map</a></p>`;
     return;
   }
   const b = data.buyer, pays = data.payments || [], st = data.settings || {}, m = P.money(b, pays);
